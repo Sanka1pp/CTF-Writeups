@@ -1,0 +1,22 @@
+# Nmap 7.99 scan initiated Thu Dec 10 10:30:54 2026 as: /usr/lib/nmap/nmap -p 8080,22 -sC -sV -O -oA scan_results_100.54.35.4_20261210_1027/comprehensive 100.54.35.4
+Nmap scan report for ec2-100-54-35-4.compute-1.amazonaws.com (100.54.35.4)
+Host is up (0.18s latency).
+
+PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 47:9e:29:52:63:a5:f4:bc:0d:11:3d:11:df:b2:06:a4 (ECDSA)
+|_  256 fb:f4:04:00:88:5c:45:dc:fd:89:05:17:e1:9c:a0:8c (ED25519)
+8080/tcp open  http    Werkzeug httpd 3.0.1 (Python 3.12.3)
+|_http-title: Nyan CMS \xE2\x99\xA1 Home
+|_http-server-header: Werkzeug/3.0.1 Python/3.12.3
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: VoIP phone|bridge|webcam|specialized|general purpose|firewall
+Running (JUST GUESSING): Grandstream embedded (92%), Oracle Virtualbox (90%), lwIP 2.X|1.4.X (90%), Garmin embedded (89%), 2N embedded (88%), Intelbras embedded (86%), FireBrick embedded (85%)
+OS CPE: cpe:/h:grandstream:gxp1105 cpe:/a:oracle:vm_virtualbox cpe:/a:lwip_project:lwip cpe:/h:garmin:virb_elite cpe:/h:2n:helios cpe:/a:lwip_project:lwip:2 cpe:/h:firebrick:fb2700 cpe:/a:lwip_project:lwip:1.4.0
+Aggressive OS guesses: Grandstream GXP1105 VoIP phone (92%), Oracle Virtualbox lwIP NAT bridge (90%), Garmin Virb Elite action camera (89%), 2N Helios IP VoIP doorbell (88%), Intelbras VIP 3220 camera (86%), lwIP 2.1.0 - 2.2.0 (86%), lwIP 1.4.1 - 2.0.3 (86%), FireBrick FB2700 firewall (85%), lwIP 1.4.0 or earlier (85%)
+No exact OS matches for host (test conditions non-ideal).
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Thu Dec 10 10:31:20 2026 -- 1 IP address (1 host up) scanned in 26.94 seconds

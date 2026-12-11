@@ -1,0 +1,11 @@
+# --- Secrets: never commit ---
+AWS_secrets.txt
+secretsAWS_2nd_run.txt
+notes/AWS_secrets.txt
+proc_self.environ
+evidence/root_key
+evidence/terminal-log.txt
+
+# --- OS junk ---
+.DS_Store
+*.swp

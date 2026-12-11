@@ -1,0 +1,4 @@
+# Nmap 7.99 scan initiated Thu Dec 10 10:30:54 2026 as: /usr/lib/nmap/nmap -p 8080,22 -sC -sV -O -oA scan_results_100.54.35.4_20261210_1027/comprehensive 100.54.35.4
+Host: 100.54.35.4 (ec2-100-54-35-4.compute-1.amazonaws.com)	Status: Up
+Host: 100.54.35.4 (ec2-100-54-35-4.compute-1.amazonaws.com)	Ports: 22/open/tcp//ssh//OpenSSH 9.6p1 Ubuntu 3ubuntu13.20 (Ubuntu Linux; protocol 2.0)/, 8080/open/tcp//http//Werkzeug httpd 3.0.1 (Python 3.12.3)/	Seq Index: 119	IP ID Seq: Incremental
+# Nmap done at Thu Dec 10 10:31:20 2026 -- 1 IP address (1 host up) scanned in 26.94 seconds

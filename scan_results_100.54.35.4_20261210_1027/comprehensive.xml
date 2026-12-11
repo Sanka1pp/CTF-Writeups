@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.99 scan initiated Thu Dec 10 10:30:54 2026 as: /usr/lib/nmap/nmap -p 8080,22 -sC -sV -O -oA scan_results_100.54.35.4_20261210_1027/comprehensive 100.54.35.4 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -p 8080,22 -sC -sV -O -oA scan_results_100.54.35.4_20261210_1027/comprehensive 100.54.35.4" start="1796898654" startstr="Thu Dec 10 10:30:54 2026" version="7.99" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="2" services="22,8080"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="unknown-response" reason_ttl="0"/>
+<address addr="100.54.35.4" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1796898657" endtime="1796898680"><status state="up" reason="reset" reason_ttl="255"/>
+<address addr="100.54.35.4" addrtype="ipv4"/>
+<hostnames>
+<hostname name="ec2-100-54-35-4.compute-1.amazonaws.com" type="PTR"/>
+</hostnames>
+<ports><port protocol="tcp" portid="22"><state state="open" reason="syn-ack" reason_ttl="255"/><service name="ssh" product="OpenSSH" version="9.6p1 Ubuntu 3ubuntu13.20" extrainfo="Ubuntu Linux; protocol 2.0" ostype="Linux" method="probed" conf="10"><cpe>cpe:/a:openbsd:openssh:9.6p1</cpe><cpe>cpe:/o:linux:linux_kernel</cpe></service><script id="ssh-hostkey" output="&#xa;  256 47:9e:29:52:63:a5:f4:bc:0d:11:3d:11:df:b2:06:a4 (ECDSA)&#xa;  256 fb:f4:04:00:88:5c:45:dc:fd:89:05:17:e1:9c:a0:8c (ED25519)"><table>
+<elem key="type">ecdsa-sha2-nistp256</elem>
+<elem key="key">AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBOQKnOvv4E5Y4nFLZmHqb4+QpZ1J9lizN90/7OANc9Isx5l+qcFC9hgbm/o0KPe11ZN44x2YhqUvjVsAagxdyU4=</elem>
+<elem key="fingerprint">479e295263a5f4bc0d113d11dfb206a4</elem>
+<elem key="bits">256</elem>
+</table>
+<table>
+<elem key="type">ssh-ed25519</elem>
+<elem key="key">AAAAC3NzaC1lZDI1NTE5AAAAIPxRNH2WoV7Xn144OLTk/bOxxbl07eyUz/41bjBotsIY</elem>
+<elem key="fingerprint">fbf40400885c45dcfd890517e19ca08c</elem>
+<elem key="bits">256</elem>
+</table>
+</script></port>
+<port protocol="tcp" portid="8080"><state state="open" reason="syn-ack" reason_ttl="255"/><service name="http" product="Werkzeug httpd" version="3.0.1" extrainfo="Python 3.12.3" method="probed" conf="10"><cpe>cpe:/a:python:python:3.12.3</cpe></service><script id="http-title" output="Nyan CMS \xE2\x99\xA1 Home"><elem key="title">Nyan CMS \xE2\x99\xA1 Home</elem>
+</script><script id="http-server-header" output="Werkzeug/3.0.1 Python/3.12.3"><elem>Werkzeug/3.0.1 Python/3.12.3</elem>
+</script></port>
+</ports>
+<os><portused state="open" proto="tcp" portid="22"/>
+<osmatch name="Grandstream GXP1105 VoIP phone" accuracy="92" line="35047">
+<osclass type="VoIP phone" vendor="Grandstream" osfamily="embedded" accuracy="92"><cpe>cpe:/h:grandstream:gxp1105</cpe></osclass>
+</osmatch>
+<osmatch name="Oracle Virtualbox lwIP NAT bridge" accuracy="90" line="99961">
+<osclass type="bridge" vendor="Oracle" osfamily="Virtualbox" accuracy="90"><cpe>cpe:/a:oracle:vm_virtualbox</cpe></osclass>
+<osclass type="bridge" vendor="lwIP" osfamily="lwIP" accuracy="90"><cpe>cpe:/a:lwip_project:lwip</cpe></osclass>
+</osmatch>
+<osmatch name="Garmin Virb Elite action camera" accuracy="89" line="32772">
+<osclass type="webcam" vendor="Garmin" osfamily="embedded" accuracy="89"><cpe>cpe:/h:garmin:virb_elite</cpe></osclass>
+</osmatch>
+<osmatch name="2N Helios IP VoIP doorbell" accuracy="88" line="48">
+<osclass type="specialized" vendor="2N" osfamily="embedded" accuracy="88"><cpe>cpe:/h:2n:helios</cpe></osclass>
+</osmatch>
+<osmatch name="Intelbras VIP 3220 camera" accuracy="86" line="44174">
+<osclass type="webcam" vendor="Intelbras" osfamily="embedded" accuracy="86"/>
+</osmatch>
+<osmatch name="lwIP 2.1.0 - 2.2.0" accuracy="86" line="74373">
+<osclass type="general purpose" vendor="lwIP" osfamily="lwIP" osgen="2.X" accuracy="86"><cpe>cpe:/a:lwip_project:lwip:2</cpe></osclass>
+</osmatch>
+<osmatch name="lwIP 1.4.1 - 2.0.3" accuracy="86" line="74614">
+<osclass type="specialized" vendor="lwIP" osfamily="lwIP" accuracy="86"><cpe>cpe:/a:lwip_project:lwip</cpe></osclass>
+</osmatch>
+<osmatch name="FireBrick FB2700 firewall" accuracy="85" line="27507">
+<osclass type="firewall" vendor="FireBrick" osfamily="embedded" accuracy="85"><cpe>cpe:/h:firebrick:fb2700</cpe></osclass>
+</osmatch>
+<osmatch name="lwIP 1.4.0 or earlier" accuracy="85" line="74286">
+<osclass type="general purpose" vendor="lwIP" osfamily="lwIP" osgen="1.4.X" accuracy="85"><cpe>cpe:/a:lwip_project:lwip:1.4.0</cpe></osclass>
+</osmatch>
+</os>
+<tcpsequence index="119" difficulty="Good luck!" values="47795C0,4784DCA,47905D4,479BDDF,47A75EA,47B2DF5"/>
+<ipidsequence class="Incremental" values="1D03,1D04,1D05,1D06,1D07,1D08"/>
+<tcptssequence class="none returned (unsupported)"/>
+<times srtt="183465" rttvar="109886" to="623009"/>
+</host>
+<runstats><finished time="1796898680" timestr="Thu Dec 10 10:31:20 2026" summary="Nmap done at Thu Dec 10 10:31:20 2026; 1 IP address (1 host up) scanned in 26.94 seconds" elapsed="26.94" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>
