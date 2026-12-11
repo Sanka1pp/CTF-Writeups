@@ -1,4 +1,4 @@
-# Queued — Hack Smarter Labs (AWS)
+# Queued - Hack Smarter Labs (AWS)
 
 **Platform:** [Hack Smarter Labs](https://www.hacksmarter.org/completion/b7fca8ae52a8567d)  
 **Category:** Web application → AWS cloud  
@@ -37,15 +37,15 @@ The whole chain is six links, and it maps directly onto how real breaches happen
 
 Five services, one sentence each.
 
-**IAM** — the account's users, roles, and permissions. Every API call is made on behalf of some IAM principal. Users have long-lived access keys; roles have temporary credentials that EC2 instances can assume.
+**IAM** - the account's users, roles, and permissions. Every API call is made on behalf of some IAM principal. Users have long-lived access keys; roles have temporary credentials that EC2 instances can assume.
 
-**STS** — the "who am I?" endpoint. `aws sts get-caller-identity` tells you which principal you are. Always run it first when you get new credentials.
+**STS** - the "who am I?" endpoint. `aws sts get-caller-identity` tells you which principal you are. Always run it first when you get new credentials.
 
-**SQS** — a message queue. Applications push messages, workers consume them. Crucially: SQS does not delete a message when it is read. It hides it for a visibility timeout (30 seconds by default), then makes it visible again. If the consumer never explicitly deletes the message, it will be re-read forever.
+**SQS** - a message queue. Applications push messages, workers consume them. Crucially: SQS does not delete a message when it is read. It hides it for a visibility timeout (30 seconds by default), then makes it visible again. If the consumer never explicitly deletes the message, it will be re-read forever.
 
-**S3** — object storage. Buckets contain files. Access is controlled by IAM policies.
+**S3** - object storage. Buckets contain files. Access is controlled by IAM policies.
 
-**KMS** — encryption as a service. The key material never leaves AWS. Whether you can decrypt a blob is purely a policy question — if you have `kms:Decrypt`, you can decrypt it, full stop.
+**KMS** - encryption as a service. The key material never leaves AWS. Whether you can decrypt a blob is purely a policy question - if you have `kms:Decrypt`, you can decrypt it, full stop.
 
 That is the whole vocabulary. Everything below follows from those five services.
 
@@ -70,7 +70,7 @@ $ nmap -p 22,8080 -sV -sC $TARGET
 ![Nmap service scan](screenshots/Nmap%20Service%20Scan.png)
 
 
-Werkzeug 3.0.1 running Flask. Current version, no useful CVEs. SSH is also current. So this box is a logic bug, not a CVE chain. The app is called "Nyan CMS" and it looks like a file manager — the classic source of path traversal.
+Werkzeug 3.0.1 running Flask. Current version, no useful CVEs. SSH is also current. So this box is a logic bug, not a CVE chain. The app is called "Nyan CMS" and it looks like a file manager - the classic source of path traversal.
 
 Two facts worth noting:
 
@@ -105,8 +105,8 @@ Full contents of `/etc/passwd`. The parameter is passed to an `open()` call with
 
 Two users of interest in the output:
 
-- `ubuntu` — default EC2 user, not useful
-- `gregor` — non-default, has a login shell, will be our pivot
+- `ubuntu` - default EC2 user, not useful
+- `gregor` - non-default, has a login shell, will be our pivot
 
 ![Nyan editor with file read in URL](screenshots/Nyan%20Editor%20%26%20File%20Read%20in%20URL.png)
 
@@ -168,7 +168,7 @@ The reason to save them in a file rather than just copying them into the termina
 $ aws configure --profile web
 ```
 
-Enter the three values. Then verify — every single time, on every new credential:
+Enter the three values. Then verify - every single time, on every new credential:
 
 ```bash
 $ aws sts get-caller-identity --profile web
@@ -221,14 +221,14 @@ Then `iam__enum_permissions`. This module tries to read the user's own IAM polic
 
 ### CloudFox
 
-`cloudfox aws --profile web all-checks` is the natural next step. It issues every non-intrusive API call across every service in every region — 1,058 calls in total.
+`cloudfox aws --profile web all-checks` is the natural next step. It issues every non-intrusive API call across every service in every region - 1,058 calls in total.
 
 ![CloudFox web all-checks output](screenshots/Cloufox%20web%20all-checks.png)
 
 
 826 of those calls returned `AccessDenied`. That is because `web` is scoped to one service and one resource. Running `all-checks` against a low-privilege credential wastes 10 minutes to find out what a single targeted query would find in two seconds.
 
-**Lesson:** enumerate wide when you have no leads. Enumerate narrow when you do. You already have a lead from the earlier recon — the app sends "reports" somewhere — so wide enumeration is the wrong move here.
+**Lesson:** enumerate wide when you have no leads. Enumerate narrow when you do. You already have a lead from the earlier recon - the app sends "reports" somewhere - so wide enumeration is the wrong move here.
 
 ### Targeted discovery
 
@@ -249,18 +249,18 @@ One queue. Named `reports`. That is the pivot.
 
 Documented here for the same reason the failures above are documented: knowing which tool is the wrong tool is a skill.
 
-- **Pacu `iam__privesc_scan`** — attempts 21 escalation methods. Every one requires IAM write permissions (`iam:CreatePolicyVersion`, `iam:PassRole`, `iam:AttachUserPolicy`, ...) that `web` does not hold. Every method returned `AccessDenied`. This module is for mid-privilege identities on real engagements, not for a low-privilege credential on a queue-injection lab.
-- **pathrunner** — 81 modules, all IAM-to-IAM escalation paths (`iam:PassRole` plus service creation, `iam:CreatePolicyVersion`, `sts:AssumeRole`). The Queued lab is not an IAM escalation. No module applies.
-- **PMapper** — installed via pipx, crashed on startup with `ImportError: cannot import name 'Mapping' from 'collections'`. PMapper targets Python ≤3.9; Kali ships Python 3.14. Workaround exists (`uv tool install --python 3.9.21`), but the negative finding was already confirmed by Pacu.
-- **`aws_consoler`** — for generating a browser console login URL from access keys. `gregor` and `web` both lack `sts:GetFederationToken`. The instance has no IAM role. The AWS account root user has no permanent credentials on the box. There is no console path on this lab. See F-07.
+- **Pacu `iam__privesc_scan`** - attempts 21 escalation methods. Every one requires IAM write permissions (`iam:CreatePolicyVersion`, `iam:PassRole`, `iam:AttachUserPolicy`, ...) that `web` does not hold. Every method returned `AccessDenied`. This module is for mid-privilege identities on real engagements, not for a low-privilege credential on a queue-injection lab.
+- **pathrunner** - 81 modules, all IAM-to-IAM escalation paths (`iam:PassRole` plus service creation, `iam:CreatePolicyVersion`, `sts:AssumeRole`). The Queued lab is not an IAM escalation. No module applies.
+- **PMapper** - installed via pipx, crashed on startup with `ImportError: cannot import name 'Mapping' from 'collections'`. PMapper targets Python ≤3.9; Kali ships Python 3.14. Workaround exists (`uv tool install --python 3.9.21`), but the negative finding was already confirmed by Pacu.
+- **`aws_consoler`** - for generating a browser console login URL from access keys. `gregor` and `web` both lack `sts:GetFederationToken`. The instance has no IAM role. The AWS account root user has no permanent credentials on the box. There is no console path on this lab. See F-07.
 
-Four tools tried, zero advances from any of them. The lab was solved by one targeted SQS query, one LFI file read, and one boto3 script. That is not a failure of the tools — it is a signal that the right tool was a much simpler one.
+Four tools tried, zero advances from any of them. The lab was solved by one targeted SQS query, one LFI file read, and one boto3 script. That is not a failure of the tools - it is a signal that the right tool was a much simpler one.
 
 ---
 
 ## Reading the cron source
 
-We know there is a queue. We do not know what consumes it. Guesswork is expensive here — the message format determines whether injection succeeds, and a wrong guess fails silently.
+We know there is a queue. We do not know what consumes it. Guesswork is expensive here - the message format determines whether injection succeeds, and a wrong guess fails silently.
 
 We have an LFI. Read the source.
 
@@ -293,7 +293,7 @@ fi
 
 Four things matter and nothing else:
 
-1. **The message format is plain text**, `filename=..., content=...`. The comment at the top spells it out. **Not JSON.** This is the trap that the reference writeups usually bury — they send JSON, it silently fails, and the reader assumes the exploit is broken.
+1. **The message format is plain text**, `filename=..., content=...`. The comment at the top spells it out. **Not JSON.** This is the trap that the reference writeups usually bury - they send JSON, it silently fails, and the reader assumes the exploit is broken.
 
 2. **The base directory is `/home/gregor/reports/`.** Path traversal to `.ssh/authorized_keys` is exactly one level: `../.ssh/authorized_keys`.
 
@@ -343,12 +343,12 @@ print("Message sent. MessageId:", response["MessageId"])
 
 Two details in the script matter more than they look:
 
-- `boto3.Session(profile_name="web")` — the script loads the credential from `~/.aws/credentials`. No keys live in code. That is the correct pattern.
+- `boto3.Session(profile_name="web")` - the script loads the credential from `~/.aws/credentials`. No keys live in code. That is the correct pattern.
 - `MESSAGE_BODY` is an **f-string**, not `json.dumps(...)`. JSON fails silently against `report.sh`'s `cut` parser. Read the source, match the format.
 
 ### The trap: purge first
 
-Because `report.sh` never deletes messages, any message sent during an earlier failed attempt is still in the queue. SQS is roughly FIFO — the cron job will re-read the old message first, forever, and never get to the new one.
+Because `report.sh` never deletes messages, any message sent during an earlier failed attempt is still in the queue. SQS is roughly FIFO - the cron job will re-read the old message first, forever, and never get to the new one.
 
 ![Failed injection attempt - wrong message format](screenshots/Send%20gregor%20key%20via%20AWS%20SQS-%20Failed.png)
 
@@ -404,7 +404,7 @@ $ aws sqs get-queue-attributes \
 ![Watching the queue](screenshots/Watching%20the%20queue.png)
 
 
-`0 / 1` means one message is currently invisible — being processed. The cron job picked it up.
+`0 / 1` means one message is currently invisible - being processed. The cron job picked it up.
 
 But queue counts are approximate. The **reliable** verification is to use the LFI to read what the cron actually wrote:
 
@@ -412,7 +412,7 @@ But queue counts are approximate. The **reliable** verification is to use the LF
 http://<TARGET>:8080/editor?file=../../../../home/gregor/.ssh/authorized_keys
 ```
 
-If your public key is there, injection worked. If the file is empty after 3 minutes, the message format is wrong — go back and re-read `report.sh`.
+If your public key is there, injection worked. If the file is empty after 3 minutes, the message format is wrong - go back and re-read `report.sh`.
 
 In a real engagement, this is the difference between "we believe the file was written" and "we verified the file was written." Always verify.
 
@@ -444,7 +444,7 @@ gregor@ip-XX-XX-XX-XX:~$ cat user.txt
 
 ## Lateral movement: gregor's AWS creds
 
-`gregor` is an OS user, but he also has AWS credentials on disk. In real engagements, this is where an OS boundary becomes a cloud boundary — they are not the same thing.
+`gregor` is an OS user, but he also has AWS credentials on disk. In real engagements, this is where an OS boundary becomes a cloud boundary - they are not the same thing.
 
 ```bash
 gregor@ip-XX-XX-XX-XX:~$ cat ~/.aws/credentials
@@ -511,7 +511,7 @@ arn:aws:kms:us-east-1:461451174369:key/<KEY_ID>
 ![Access encoded key structure](screenshots/Access%20endoded%20key.png)
 
 
-That structure — `CiphertextBlob` plus `KeyId` — is the KMS envelope. To decrypt, we need `kms:Decrypt` on that key.
+That structure - `CiphertextBlob` plus `KeyId` - is the KMS envelope. To decrypt, we need `kms:Decrypt` on that key.
 
 Extract the raw ciphertext and decrypt:
 
@@ -572,7 +572,7 @@ Full compromise.
 
 6. **Knowing which tool is wrong is a skill.** Pacu `privesc_scan`, pathrunner, PMapper, and CloudFox `all-checks` all looked relevant. None of them advanced the chain. Documenting why is more valuable than pretending they worked.
 
-7. **Least privilege is a chain property.** Each finding here is High on its own. The chain — LFI → credentials → SQS → cron → lateral → KMS → root — is Critical. That is how real breaches happen.
+7. **Least privilege is a chain property.** Each finding here is High on its own. The chain - LFI → credentials → SQS → cron → lateral → KMS → root - is Critical. That is how real breaches happen.
 
 ---
 
@@ -588,7 +588,7 @@ Documented because a tool that does not apply is still a data point.
 | CloudFox `all-checks` | 1,058 calls, 826 `AccessDenied`. For a scoped credential, a single `aws sqs list-queues` is the right query. |
 | aws_consoler | `gregor` lacks `sts:GetFederationToken`. Instance has no role. See F-07. |
 
-Four tools, zero advances. That is not a failure of the tools — it is a signal about which tool was correct for this lab. The right tool was a 15-line boto3 script, one targeted SQS query, and one LFI read of a shell script.
+Four tools, zero advances. That is not a failure of the tools - it is a signal about which tool was correct for this lab. The right tool was a 15-line boto3 script, one targeted SQS query, and one LFI read of a shell script.
 
 ---
 
