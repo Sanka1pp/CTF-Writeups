@@ -401,7 +401,7 @@ $ aws sqs get-queue-attributes \
 }
 ```
 
-![Watching the queue](screenshots/Watching%20the%20queue.png)
+![Watching the queue](screenshots/SQS_status_after_script_30_seconds.png)
 
 
 `0 / 1` means one message is currently invisible - being processed. The cron job picked it up.
