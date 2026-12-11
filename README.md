@@ -26,10 +26,8 @@ The whole chain is six links, and it maps directly onto how real breaches happen
 10. [Lateral movement: gregor's AWS creds](#lateral-movement-gregors-aws-creds)
 11. [S3 and KMS](#s3-and-kms)
 12. [Root](#root)
-13. [Findings](#findings)
-14. [Detection notes](#detection-notes)
-15. [Tools tried but not applicable](#tools-tried-but-not-applicable)
-16. [What I learned](#what-i-learned)
+13. [Tools tried but not applicable](#tools-tried-but-not-applicable)
+14. [What I learned](#what-i-learned)
 
 ---
 
